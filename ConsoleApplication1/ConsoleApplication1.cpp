@@ -4,40 +4,60 @@ using namespace std;
 int main() {
     int step = 0;
     int choice;
-    cout << "=== Island Explorer V0.1 ===\n";
-    cout << ": " << step << endl;
-    cout << "1. Explore forest (-20)\n2. Find food (-10)\n3. Rest (+20)\n";
-    cout << "Choose: ";
-    if (!(cin >> choice)) {
-        cout << "Invalid input.\n";
-        return 0;
-    }
-    if (choice == 1) {
-        if (step >= 20) {
-            step -= 20;
-            cout << "You found a cave!\n";
+    cout << "=== start ===\n";
+    cout << "目前前進: " << step << "步 " << endl;
+    while (step == 0) {
+ 
+        cout << "1.前進一步\n2.後退一步\n";
+        if (!(cin >> choice)) {
+            cout << "輸入無效\n";
+            return 0;
         }
-        else {
-            cout << "Not enough energy.\n";
+
+        if (choice == 1) {
+            step=step + 1;
+            cout << "你看見一座森林\n";
+            cout << "目前前進: " << step << "步 " << endl;
+            cout << "1.前進一步\n2.後退一步\n";
+            if (!(cin >> choice)) {
+                cout << "輸入無效\n";
+                return 0;
+            }
+            if (choice == 1) {
+                step = step + 1;
+                cout << "目前前進: " << step << "步 " << endl;
+                cout << "你被森林裡的熊吃了\n";
+                return 0;
+            }
+            else if (choice == 2) {
+                step = step - 1;
+                cout << "回到原點\n";
+            }
         }
-    }
-    else if (choice == 2) {
-        if (step >= 10) {
-            step -= 10;
-            cout << "You found coconuts!\n";
+
+        else if (choice == 2) {
+            step = step - 1;
+            cout << "你腳下是懸崖\n";
+            cout << "目前前進: " << step << "步 " << endl;
+            cout << "1.前進一步\n2.後退一步\n";
+            if (!(cin >> choice)) {
+                cout << "輸入無效\n";
+                return 0;
+            }
+
+            if (choice == 1) {
+                step = step + 1;
+                cout << "回到原點\n";
+            }
+            else if (choice == 2) {
+                step = step - 1;
+                cout << "目前前進: " << step << "步 " << endl;
+                cout << "你摔死了\n";
+                return 0;
+            }
         }
-        else {
-            cout << "Not enough energy.\n";
-        }
+
+        cout << "你前進" << step << "步" << endl;
     }
-    else if (choice == 3) {
-        step += 20;
-        if (step > 100) step = 100;
-        cout << "You rested.\n";
-    }
-    else {
-        cout << "Invalid choice.\n";
-    }
-    cout << "Energy: " << step << endl;
     return 0;
 }
